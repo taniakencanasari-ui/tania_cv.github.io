@@ -329,10 +329,64 @@
       margin: 0 8px 10px 0;
     }
 
-    .tag:hover {
+    .tag:hover,
+    .tag.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    button.tag {
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+
+    button.tag:hover {
+      transform: translateY(-2px);
+    }
+
+    button.tag:focus-visible {
+      outline: 3px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+
+    .tag-detail {
+      display: none;
+      margin-top: 10px;
+      padding: 18px 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+    }
+
+    .tag-detail.show {
+      display: block;
+      animation: muncul .25s ease;
+    }
+
+    .tag-detail h4 {
+      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .tag-detail p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    @keyframes muncul {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .timeline {
@@ -504,7 +558,7 @@
 
   <aside>
     <div class="photo">
-      <img src="tania_foto.png" alt="Tania Kencana Sari"
+      <img src="tania.jpeg" alt="Tania Kencana Sari"
         onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22230%22%3E%3Crect width=%22170%22 height=%22230%22 fill=%22%23f1e7d8%22/%3E%3Ctext x=%2285%22 y=%22130%22 font-size=%2248%22 font-family=%22Georgia%22 font-weight=%22bold%22 fill=%22%23e76f51%22 text-anchor=%22middle%22%3ETKS%3C/text%3E%3C/svg%3E';">
     </div>
   </aside>
@@ -514,7 +568,7 @@
     <div class="wrap">
       <span class="eyebrow">Mengenal saya</span>
       <h2 class="title">Tentang <em>Saya</em></h2>
-      <p class="text">Saya Tania, mahasiswa Sistem Informasi di STTIKOM Insan Unggul yang bersemangat di
+      <p class="text">Saya Tania Kencana Sari, mahasiswa Sistem Informasi di STTIKOM Insan Unggul yang bersemangat di
         bidang teknologi dan inovasi. Saya percaya bahwa teknologi bukan hanya tentang membuat sistem, tetapi juga
         tentang menemukan solusi yang membuat hidup orang lain lebih mudah.</p>
 
@@ -548,13 +602,14 @@
 
       <h3 class="sub">Keahlian</h3>
       <div>
-        <span class="tag">Sistem Informasi</span>
-        <span class="tag">Pemrograman</span>
-        <span class="tag">Manajemen Basis Data</span>
-        <span class="tag">Desain UI/UX</span>
-        <span class="tag">Analisis Sistem</span>
-        <span class="tag">Kerja Sama Tim</span>
+        <button type="button" class="tag" aria-pressed="false">Sistem Informasi</button>
+        <button type="button" class="tag" aria-pressed="false">Pemrograman</button>
+        <button type="button" class="tag" aria-pressed="false">Manajemen Basis Data</button>
+        <button type="button" class="tag" aria-pressed="false">Desain UI/UX</button>
+        <button type="button" class="tag" aria-pressed="false">Analisis Sistem</button>
+        <button type="button" class="tag" aria-pressed="false">Kerja Sama Tim</button>
       </div>
+      <div class="tag-detail" id="skillDetail" aria-live="polite"></div>
 
       <h3 class="sub">Tujuan Saya</h3>
       <p class="text">Saya menantikan pengalaman baru, kolaborasi dengan orang lain, dan berkembang menjadi seseorang
@@ -563,6 +618,40 @@
   </section>
 
   <footer>&copy; Tania Kencana Sari</footer>
+
+  <script>
+    const SKILLS = {
+      "Sistem Informasi": "Menganalisis dan merancang sistem yang meningkatkan cara kerja orang dan organisasi.",
+      "Pemrograman": "Mengubah ide menjadi perangkat lunak yang berfungsi dan mempelajari alat baru di sepanjang jalan.",
+      "Manajemen Basis Data": "Mengatur dan mengelola data agar akurat, aman, dan berguna.",
+      "Desain UI/UX": "Menciptakan pengalaman digital yang jelas, ramah, dan mudah digunakan.",
+      "Analisis Sistem": "Memahami kebutuhan dan alur kerja, lalu menerjemahkannya menjadi rancangan sistem yang tepat.",
+      "Kerja Sama Tim": "Berkolaborasi, berbagi ide, dan saling mendukung untuk mencapai tujuan bersama."
+    };
+    const tags = document.querySelectorAll("button.tag");
+    const detail = document.getElementById("skillDetail");
+
+    tags.forEach(function (tag) {
+      tag.addEventListener("click", function () {
+        const aktif = tag.classList.contains("active");
+        tags.forEach(function (t) {
+          t.classList.remove("active");
+          t.setAttribute("aria-pressed", "false");
+        });
+        if (aktif) {
+          detail.classList.remove("show");
+          return;
+        }
+        tag.classList.add("active");
+        tag.setAttribute("aria-pressed", "true");
+        const nama = tag.textContent.trim();
+        detail.innerHTML = "<h4></h4><p></p>";
+        detail.querySelector("h4").textContent = nama;
+        detail.querySelector("p").textContent = SKILLS[nama];
+        detail.classList.add("show");
+      });
+    });
+  </script>
 
 </body>
 
