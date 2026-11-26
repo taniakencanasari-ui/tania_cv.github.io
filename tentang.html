@@ -292,6 +292,16 @@
       display: block;
     }
 
+    .grid .card {
+      scroll-margin-top: 120px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .grid .card:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(231, 111, 81, .25);
+    }
+
     .info {
       list-style: none;
       background: #fff;
@@ -327,66 +337,15 @@
       border-radius: 999px;
       font-size: 14px;
       margin: 0 8px 10px 0;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all .2s;
     }
 
-    .tag:hover,
-    .tag.active {
+    .tag:hover {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-    }
-
-    button.tag {
-      cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s, transform .2s;
-    }
-
-    button.tag:hover {
-      transform: translateY(-2px);
-    }
-
-    button.tag:focus-visible {
-      outline: 3px solid var(--accent-dark);
-      outline-offset: 2px;
-    }
-
-    .tag-detail {
-      display: none;
-      margin-top: 10px;
-      padding: 18px 22px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-left: 5px solid var(--accent);
-      border-radius: 14px;
-    }
-
-    .tag-detail.show {
-      display: block;
-      animation: muncul .25s ease;
-    }
-
-    .tag-detail h4 {
-      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-      font-size: 17px;
-      color: var(--accent-dark);
-      margin-bottom: 4px;
-    }
-
-    .tag-detail p {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    @keyframes muncul {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: none;
-      }
     }
 
     .timeline {
@@ -582,34 +541,41 @@
 
       <h3 class="sub">Yang Saya Minati</h3>
       <div class="grid">
-        <div class="card"><i class="fa fa-sitemap"></i>
+        <div class="card" id="minat-sistem-informasi"><i class="fa fa-sitemap"></i>
           <h3>Sistem Informasi</h3>
           <p>Menganalisis dan merancang sistem yang meningkatkan cara kerja orang dan organisasi.</p>
         </div>
-        <div class="card"><i class="fa fa-code"></i>
+        <div class="card" id="minat-pemrograman"><i class="fa fa-code"></i>
           <h3>Pemrograman</h3>
           <p>Mengubah ide menjadi perangkat lunak yang berfungsi dan mempelajari alat baru di sepanjang jalan.</p>
         </div>
-        <div class="card"><i class="fa fa-database"></i>
+        <div class="card" id="minat-basis-data"><i class="fa fa-database"></i>
           <h3>Manajemen Basis Data</h3>
           <p>Mengatur dan mengelola data agar akurat, aman, dan berguna.</p>
         </div>
-        <div class="card"><i class="fa fa-paint-brush"></i>
+        <div class="card" id="minat-ui-ux"><i class="fa fa-paint-brush"></i>
           <h3>Desain UI/UX</h3>
           <p>Menciptakan pengalaman digital yang jelas, ramah, dan mudah digunakan.</p>
+        </div>
+        <div class="card" id="minat-analisis-sistem"><i class="fa fa-line-chart"></i>
+          <h3>Analisis Sistem</h3>
+          <p>Memahami kebutuhan pengguna dan alur kerja untuk menemukan masalah serta merumuskan solusi yang tepat.</p>
+        </div>
+        <div class="card" id="minat-kerja-tim"><i class="fa fa-users"></i>
+          <h3>Kerja Sama Tim</h3>
+          <p>Berkolaborasi, berbagi ide, dan saling mendukung agar tujuan bersama tercapai dengan baik.</p>
         </div>
       </div>
 
       <h3 class="sub">Keahlian</h3>
       <div>
-        <button type="button" class="tag" aria-pressed="false">Sistem Informasi</button>
-        <button type="button" class="tag" aria-pressed="false">Pemrograman</button>
-        <button type="button" class="tag" aria-pressed="false">Manajemen Basis Data</button>
-        <button type="button" class="tag" aria-pressed="false">Desain UI/UX</button>
-        <button type="button" class="tag" aria-pressed="false">Analisis Sistem</button>
-        <button type="button" class="tag" aria-pressed="false">Kerja Sama Tim</button>
+        <a href="#minat-sistem-informasi" class="tag">Sistem Informasi</a>
+        <a href="#minat-pemrograman" class="tag">Pemrograman</a>
+        <a href="#minat-basis-data" class="tag">Manajemen Basis Data</a>
+        <a href="#minat-ui-ux" class="tag">Desain UI/UX</a>
+        <a href="#minat-analisis-sistem" class="tag">Analisis Sistem</a>
+        <a href="#minat-kerja-tim" class="tag">Kerja Sama Tim</a>
       </div>
-      <div class="tag-detail" id="skillDetail" aria-live="polite"></div>
 
       <h3 class="sub">Tujuan Saya</h3>
       <p class="text">Saya menantikan pengalaman baru, kolaborasi dengan orang lain, dan berkembang menjadi seseorang
@@ -618,40 +584,6 @@
   </section>
 
   <footer>&copy; Tania Kencana Sari</footer>
-
-  <script>
-    const SKILLS = {
-      "Sistem Informasi": "Menganalisis dan merancang sistem yang meningkatkan cara kerja orang dan organisasi.",
-      "Pemrograman": "Mengubah ide menjadi perangkat lunak yang berfungsi dan mempelajari alat baru di sepanjang jalan.",
-      "Manajemen Basis Data": "Mengatur dan mengelola data agar akurat, aman, dan berguna.",
-      "Desain UI/UX": "Menciptakan pengalaman digital yang jelas, ramah, dan mudah digunakan.",
-      "Analisis Sistem": "Memahami kebutuhan dan alur kerja, lalu menerjemahkannya menjadi rancangan sistem yang tepat.",
-      "Kerja Sama Tim": "Berkolaborasi, berbagi ide, dan saling mendukung untuk mencapai tujuan bersama."
-    };
-    const tags = document.querySelectorAll("button.tag");
-    const detail = document.getElementById("skillDetail");
-
-    tags.forEach(function (tag) {
-      tag.addEventListener("click", function () {
-        const aktif = tag.classList.contains("active");
-        tags.forEach(function (t) {
-          t.classList.remove("active");
-          t.setAttribute("aria-pressed", "false");
-        });
-        if (aktif) {
-          detail.classList.remove("show");
-          return;
-        }
-        tag.classList.add("active");
-        tag.setAttribute("aria-pressed", "true");
-        const nama = tag.textContent.trim();
-        detail.innerHTML = "<h4></h4><p></p>";
-        detail.querySelector("h4").textContent = nama;
-        detail.querySelector("p").textContent = SKILLS[nama];
-        detail.classList.add("show");
-      });
-    });
-  </script>
 
 </body>
 
